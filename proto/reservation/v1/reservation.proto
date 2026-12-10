@@ -1,0 +1,64 @@
+syntax = "proto3";
+
+package lunico.reservation.v1;
+
+option go_package = "github.com/aevuum/lunico/proto/gen/go/reservation/v1;reservationv1";
+
+import "google/protobuf/timestamp.proto";
+
+service ReservationService {
+  rpc CreateReservation(CreateReservationRequest) returns (Reservation);
+  rpc GetReservation(GetReservationRequest) returns (Reservation);
+  rpc ListReservations(ListReservationsRequest) returns (ListReservationsResponse);
+  rpc UpdateReservationStatus(UpdateReservationStatusRequest) returns (Reservation);
+}
+
+enum ReservationStatus {
+  RESERVATION_STATUS_UNSPECIFIED = 0;
+  RESERVATION_STATUS_PENDING = 1;
+  RESERVATION_STATUS_CONFIRMED = 2;
+  RESERVATION_STATUS_CANCELLED = 3;
+  RESERVATION_STATUS_COMPLETED = 4;
+}
+
+message Reservation {
+  int64 id = 1;
+  string guest_name = 2;
+  string phone = 3;
+  google.protobuf.Timestamp reserved_at = 4;
+  int32 guests_count = 5;
+  string comment = 6;
+  ReservationStatus status = 7;
+  google.protobuf.Timestamp created_at = 8;
+  google.protobuf.Timestamp updated_at = 9;
+}
+
+message CreateReservationRequest {
+  string guest_name = 1;
+  string phone = 2;
+  google.protobuf.Timestamp reserved_at = 3;
+  int32 guests_count = 4;
+  string comment = 5;
+}
+
+message GetReservationRequest {
+  int64 id = 1;
+}
+
+message ListReservationsRequest {
+  ReservationStatus status = 1;
+  google.protobuf.Timestamp from = 2;
+  google.protobuf.Timestamp to = 3;
+  int32 page = 4;
+  int32 page_size = 5;
+}
+
+message ListReservationsResponse {
+  repeated Reservation reservations = 1;
+  int64 total = 2;
+}
+
+message UpdateReservationStatusRequest {
+  int64 id = 1;
+  ReservationStatus status = 2;
+}

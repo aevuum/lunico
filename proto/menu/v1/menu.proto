@@ -1,0 +1,113 @@
+syntax = "proto3";
+
+package lunico.menu.v1;
+
+option go_package = "github.com/aevuum/lunico/proto/gen/go/menu/v1;menuv1";
+
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+
+service MenuService {
+  rpc GetMenu(GetMenuRequest) returns (GetMenuResponse);
+  rpc ListCategories(ListCategoriesRequest) returns (ListCategoriesResponse);
+
+  rpc ListDishes(ListDishesRequest) returns (ListDishesResponse);
+  rpc GetDish(GetDishRequest) returns (Dish);
+  rpc CreateDish(CreateDishRequest) returns (Dish);
+  rpc UpdateDish(UpdateDishRequest) returns (Dish);
+  rpc DeleteDish(DeleteDishRequest) returns (google.protobuf.Empty);
+  rpc CreateCategory(CreateCategoryRequest) returns (Category);
+  rpc UpdateCategory(UpdateCategoryRequest) returns (Category);
+  rpc DeleteCategory(DeleteCategoryRequest) returns (google.protobuf.Empty);
+}
+
+message Category {
+  int64 id = 1;
+  string slug = 2;
+  string name = 3;
+  int32 sort_order = 4;
+}
+
+message Dish {
+  int64 id = 1;
+  int64 category_id = 2;
+  string name = 3;
+  string description = 4;
+  int64 price = 5;
+  string image_url = 6;
+  bool is_available = 7;
+  int32 sort_order = 8;
+  google.protobuf.Timestamp created_at = 9;
+  google.protobuf.Timestamp updated_at = 10;
+}
+
+message MenuSection {
+  Category category = 1;
+  repeated Dish dishes = 2;
+}
+
+message CategoryInput {
+  string slug = 1;
+  string name = 2;
+  int32 sort_order = 3;
+}
+
+message DishInput {
+  int64 category_id = 1;
+  string name = 2;
+  string description = 3;
+  int64 price = 4;
+  string image_url = 5;
+  bool is_available = 6;
+  int32 sort_order = 7;
+}
+
+message GetMenuRequest {}
+
+message GetMenuResponse {
+  repeated MenuSection sections = 1;
+}
+
+message ListCategoriesRequest {}
+
+message ListCategoriesResponse {
+  repeated Category categories = 1;
+}
+
+message ListDishesRequest {
+  optional int64 category_id = 1;
+}
+
+message ListDishesResponse {
+  repeated Dish dishes = 1;
+}
+
+message GetDishRequest {
+  int64 id = 1;
+}
+
+message CreateDishRequest {
+  DishInput dish = 1;
+}
+
+message UpdateDishRequest {
+  int64 id = 1;
+  DishInput dish = 2;
+}
+
+message DeleteDishRequest {
+  int64 id = 1;
+}
+
+message CreateCategoryRequest {
+  CategoryInput category = 1;
+}
+
+message UpdateCategoryRequest {
+  int64 id = 1;
+  CategoryInput category = 2;
+}
+
+message DeleteCategoryRequest {
+  int64 id = 1;
+}
