@@ -23,6 +23,7 @@ type Config struct {
 func New(cfg Config, log *slog.Logger, h *handler.Handler, verifier middleware.TokenVerifier, health handler.HealthChecker) *fiber.App {
 	app := fiber.New(fiber.Config{
 		AppName:      "lunico-api-gateway",
+		Immutable:    true,
 		ErrorHandler: handler.ErrorHandler(log),
 		BodyLimit:    1 << 20,
 		ReadTimeout:  10 * time.Second,
