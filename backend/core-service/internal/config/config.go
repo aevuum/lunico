@@ -10,37 +10,39 @@ import (
 )
 
 type Config struct {
-	GRPCAddr       string
-	DatabaseURL    string
-	RedisAddr      string
-	RedisPassword  string
-	RedisDB        int
-	MenuCacheTTL   time.Duration
-	JWTSecret      string
-	JWTTTL         time.Duration
-	AdminUsername  string
-	AdminPassword  string
-	MigrateOnStart bool
-	Location       *time.Location
-	LogLevel       slog.Level
+	GRPCAddr             string
+	SlowRequestThreshold time.Duration
+	DatabaseURL          string
+	RedisAddr            string
+	RedisPassword        string
+	RedisDB              int
+	MenuCacheTTL         time.Duration
+	JWTSecret            string
+	JWTTTL               time.Duration
+	AdminUsername        string
+	AdminPassword        string
+	MigrateOnStart       bool
+	Location             *time.Location
+	LogLevel             slog.Level
 }
 
 func Load() (Config, error) {
 	e := &env{}
 	cfg := Config{
-		GRPCAddr:       e.string("GRPC_ADDR", ":50051"),
-		DatabaseURL:    e.string("DATABASE_URL", ""),
-		RedisAddr:      e.string("REDIS_ADDR", "localhost:6379"),
-		RedisPassword:  e.string("REDIS_PASSWORD", ""),
-		RedisDB:        e.int("REDIS_DB", 0),
-		MenuCacheTTL:   e.duration("MENU_CACHE_TTL", 10*time.Minute),
-		JWTSecret:      e.string("JWT_SECRET", ""),
-		JWTTTL:         e.duration("JWT_TTL", 12*time.Hour),
-		AdminUsername:  e.string("ADMIN_USERNAME", "admin"),
-		AdminPassword:  e.string("ADMIN_PASSWORD", ""),
-		MigrateOnStart: e.bool("MIGRATE_ON_START", true),
-		Location:       e.location("RESTAURANT_TIMEZONE", "Asia/Dubai"),
-		LogLevel:       e.level("LOG_LEVEL", slog.LevelInfo),
+		GRPCAddr:             e.string("GRPC_ADDR", ":50051"),
+		SlowRequestThreshold: e.duration("SLOW_REQUEST_THRESHOLD", 500*time.Millisecond),
+		DatabaseURL:          e.string("DATABASE_URL", ""),
+		RedisAddr:            e.string("REDIS_ADDR", "localhost:6379"),
+		RedisPassword:        e.string("REDIS_PASSWORD", ""),
+		RedisDB:              e.int("REDIS_DB", 0),
+		MenuCacheTTL:         e.duration("MENU_CACHE_TTL", 10*time.Minute),
+		JWTSecret:            e.string("JWT_SECRET", ""),
+		JWTTTL:               e.duration("JWT_TTL", 12*time.Hour),
+		AdminUsername:        e.string("ADMIN_USERNAME", "admin"),
+		AdminPassword:        e.string("ADMIN_PASSWORD", ""),
+		MigrateOnStart:       e.bool("MIGRATE_ON_START", true),
+		Location:             e.location("RESTAURANT_TIMEZONE", "Asia/Dubai"),
+		LogLevel:             e.level("LOG_LEVEL", slog.LevelInfo),
 	}
 	if cfg.DatabaseURL == "" {
 		e.errs = append(e.errs, errors.New("DATABASE_URL is required"))
