@@ -1,6 +1,7 @@
 go 1.26.0
 
 use (
+	./backend/api-gateway
 	./backend/core-service
 	./proto
 )
