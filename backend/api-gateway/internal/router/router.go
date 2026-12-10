@@ -55,6 +55,9 @@ func New(cfg Config, log *slog.Logger, h *handler.Handler, verifier middleware.T
 	api.Post("/auth/login", limiter.New(limiter.Config{
 		Max:        max(cfg.LoginRateLimit, 1),
 		Expiration: time.Minute,
+		LimitReached: func(fiber.Ctx) error {
+			return fiber.NewError(fiber.StatusTooManyRequests, "too many login attempts, try again later")
+		},
 	}), h.Login)
 
 	admin := api.Group("/admin", middleware.RequireAdmin(verifier))
