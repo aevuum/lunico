@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package lunico.auth.v1;
+
+option go_package = "github.com/aevuum/lunico/proto/gen/go/auth/v1;authv1";
+
+import "google/protobuf/timestamp.proto";
+
+service AuthService {
+  rpc Login(LoginRequest) returns (LoginResponse);
+}
+
+message LoginRequest {
+  string username = 1;
+  string password = 2;
+}
+
+message LoginResponse {
+  string access_token = 1;
+  google.protobuf.Timestamp expires_at = 2;
+}
