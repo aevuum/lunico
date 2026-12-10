@@ -6,10 +6,12 @@ import useResponsiveQuery from "../hooks/use-responsive-query";
 import BurgerMenu from "./BurgerMenu";
 import useScroll from "../hooks/use-scroll";
 import { useEffect, useState } from "react";
+import { useReservation } from "../context/reservation-context";
 
 const Header = ({ className }) => {
   const isMobile = useResponsiveQuery(1024);
   const isScrolledDown = useScroll();
+  const { openReservation } = useReservation();
 
   const [atTop, setAtTop] = useState(true);
 
@@ -82,7 +84,7 @@ const Header = ({ className }) => {
                 </li>
               </ul>
             </nav>
-            <MainButton link="https://sevn.ly/x9qnWhpT ">Book Now</MainButton>
+            <MainButton onClick={openReservation}>Book Now</MainButton>
           </>
         )}
       </div>

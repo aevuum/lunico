@@ -2,9 +2,11 @@ import { useState } from "react";
 import LogoBurger from "./icons/LogoBurger";
 import LunicoLogo from "./icons/Logo";
 import MainButton from "./MainButton";
+import { useReservation } from "../context/reservation-context";
 
 const BurgerMenu = () => {
   const [open, setOpen] = useState(false);
+  const { openReservation } = useReservation();
 
   const handleModal = () => {
     setOpen((prev) => !prev);
@@ -73,7 +75,15 @@ const BurgerMenu = () => {
                   </a>
                   <span className="absolute left-0 bottom-[-4px] w-full h-[2px] bg-amber-300 scale-x-0 transform origin-left transition-transform duration-300 group-hover:scale-x-100"></span>
                 </li>
-                <MainButton className='mt-2' link='https://sevn.ly/x9qnWhpT'>Book now</MainButton>
+                <MainButton
+                  className='mt-2'
+                  onClick={() => {
+                    setOpen(false);
+                    openReservation();
+                  }}
+                >
+                  Book now
+                </MainButton>
               </ul>
             </nav>
           </div>

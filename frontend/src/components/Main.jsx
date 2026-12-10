@@ -4,10 +4,11 @@ import Header from "./Header";
 import MainButton from "./MainButton";
 import Carousel from "./Carousel";
 import Typography from "./Typography";
-import SideButton from "./SideButton";
 import { useEffect, useRef, useState } from "react";
 import TransparentButton from "./TransparentButton";
 import CarouselFour from "./CarouselCross";
+import MenuSection from "./MenuSection";
+import { useReservation } from "../context/reservation-context";
 
 const images = [
   { id: 1, src: "3-1-576x720.jpg", alt: "Image 1" },
@@ -41,6 +42,7 @@ const Main = () => {
   const [offset, setOffset] = useState(0);
   const sectionRef = useRef(null);
   const isScrollDown = useScroll();
+  const { openReservation } = useReservation();
 
   useEffect(() => {
     let ticking = false;
@@ -84,7 +86,13 @@ const Main = () => {
           <Typography className="text-3xl text-white">
             Taste Your Destiny
           </Typography>
-          <p className="text-xl mt-2">Book your table</p>
+          <button
+            type="button"
+            onClick={openReservation}
+            className="text-xl mt-2 transition-colors duration-300 hover:text-amber-300"
+          >
+            Book your table
+          </button>
         </div>
       </section>
       <section className="bg-black w-full h-max min-h-[60rem]">
@@ -141,7 +149,7 @@ const Main = () => {
             </p>
           </div>
           <div className="mt-8">
-            <MainButton className="">Book Now</MainButton>
+            <MainButton onClick={openReservation}>Book Now</MainButton>
           </div>
         </div>
       </section>
@@ -149,26 +157,7 @@ const Main = () => {
         <Carousel images={images} preview={preview}></Carousel>
       </section>
       <section id="menus" className="w-full h-max min-h-[20rem] bg-cover bg-center bg-[url('/images/img-bananaleaves-8-scaled-1.jpg')]">
-        <div className="flex flex-col items-center justify-center h-full text-center px-4 py-16">
-          <Typography className="text-white text-6xl mb-12">Menus</Typography>
-          <div className="flex flex-col items-center gap-4">
-            <SideButton link="https://www.lunicodubai.ae/wp-content/uploads/Lunico_A_LA_CARTE_180x340_01-2025-web.pdf">
-              A la carte
-            </SideButton>
-            <SideButton link="https://www.lunicodubai.ae/wp-content/uploads/Lunico_Desserts_180x160_01-2025_Final_WEB.pdf">
-              Desserts
-            </SideButton>
-            <SideButton link="https://www.lunicodubai.ae/wp-content/uploads/LUN_DRINK_MENU_WEB-1.pdf">
-              Drink Menu
-            </SideButton>
-            <SideButton link="https://www.lunicodubai.ae/wp-content/uploads/LUNICO_Brunch_Menu_152x340_03-202_04_WEB.pdf">
-              Brunch Menu
-            </SideButton>
-            <SideButton link="https://www.lunicodubai.ae/wp-content/uploads/LUNICO_Viva_La_Noche_Menu_152x340_03-2025_05_WEB.pdf">
-              Viva La Noche
-            </SideButton>
-          </div>
-        </div>
+        <MenuSection />
       </section>
       <section
         ref={sectionRef}
