@@ -1,6 +1,18 @@
 GO_SERVICES := backend/core-service backend/api-gateway
 
-.PHONY: proto test test-race test-integration test-all frontend-build
+.PHONY: up down logs ps proto test test-race test-integration test-all frontend-build
+
+up:
+	docker compose up --build -d
+
+down:
+	docker compose down
+
+logs:
+	docker compose logs -f
+
+ps:
+	docker compose ps
 
 proto:
 	$(MAKE) -C proto tools generate

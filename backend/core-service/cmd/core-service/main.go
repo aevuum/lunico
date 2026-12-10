@@ -41,7 +41,9 @@ func run(args []string) error {
 		return app.Serve(ctx, cfg, log)
 	case "migrate":
 		return app.Migrate(ctx, cfg, log, args)
+	case "healthcheck":
+		return app.HealthCheck(ctx, cfg.GRPCAddr)
 	default:
-		return fmt.Errorf("unknown command %q, expected serve or migrate", command)
+		return fmt.Errorf("unknown command %q, expected serve, migrate or healthcheck", command)
 	}
 }
