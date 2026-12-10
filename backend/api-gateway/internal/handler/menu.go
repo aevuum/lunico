@@ -23,7 +23,7 @@ func (h *Handler) GetMenu(c fiber.Ctx) error {
 			Dishes:   dishesFromProto(s.GetDishes()),
 		})
 	}
-	c.Set(fiber.HeaderCacheControl, "public, max-age=60")
+	c.Set(fiber.HeaderCacheControl, "no-cache")
 	return c.JSON(menuResponse{Sections: sections})
 }
 

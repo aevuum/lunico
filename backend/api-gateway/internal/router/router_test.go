@@ -143,7 +143,7 @@ func TestGetMenu(t *testing.T) {
 	resp := g.do(t, http.MethodGet, "/api/menu", "")
 
 	require.Equal(t, http.StatusOK, resp.status)
-	assert.Equal(t, "public, max-age=60", resp.header.Get("Cache-Control"))
+	assert.Equal(t, "no-cache", resp.header.Get("Cache-Control"))
 	sections := resp.body["sections"].([]any)
 	require.Len(t, sections, 1)
 	section := sections[0].(map[string]any)
